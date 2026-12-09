@@ -23,7 +23,7 @@ Why a PC is still in the prototype: as far as we know, a ProtoPie prototype can'
 
 ## The code (written 9 Dec 2026)
 
-Firmware for the ESP32 DevKit V1 in `arduino/` (Arduino IDE, board "ESP32 Dev Module", library ESP32Servo). **Tested on a computer (110 checks); compiles and plays on our real ESP32 via the Serial Monitor (Danny, 9 Dec, step 2). Sensors, servo and ProtoPie link not tested yet.** Readable step-by-step walkthrough with a message simulator: "Connect Four Flip: code walkthrough" (https://claude.ai/artifact/745LirqfEUAaehR2e2o7L1).
+Firmware for the ESP32 DevKit V1 in `arduino/` (Arduino IDE, board "ESP32 Dev Module", library ESP32Servo). **Tested on a computer (122 checks, both modes); compiles and plays on our real ESP32 via the Serial Monitor (Danny, 9 Dec, step 2). Sensors, servo and ProtoPie link not tested yet.** Readable step-by-step walkthrough with a message simulator: "Connect Four Flip: code walkthrough" (https://claude.ai/artifact/745LirqfEUAaehR2e2o7L1).
 
 | File | What it is |
 |---|---|
@@ -44,7 +44,21 @@ How it works:
 - **Board side** (0 = SIDE_A_ANGLE, 1 = SIDE_B_ANGLE) is saved in the ESP32's flash, so a restart (which happens whenever Connect opens the port) never swings the board.
 - **Skip** (`FLIP||0`): next player, the flip stays available.
 
-## Message protocol (ESP32 ↔ ProtoPie)
+## Prototype mode (default since 9 Dec 2026): the app runs the rules
+
+Danny's ProtoPie prototype (pie "FLIP — Four in a Row": scenes Start, Choose pattern, Game, Result) already computes the board (`PC`, 42 characters, 6 per column), turn, pattern, flip result and score itself. With `APP_RUNS_THE_GAME = true` in `config.h` the ESP32 only:
+
+| Message | Direction | Meaning |
+|---|---|---|
+| `READY||1` | ESP32 → app | started (also answers `SYNC||1`) |
+| `COL||0`–`6` | ESP32 → app | a coin passed that column (0 = left). The pie's Game scene has Receive `COL` → variable `col` |
+| `FLIP||1` | app → ESP32 | turn the board (2 s warning, 3.6 s turn, 1.5 s settle); `FLIP||0` ignored |
+| `FLIP_START||1`, `FLIP_DONE||1` | ESP32 → app | turn started / finished |
+| `SIMDROP||c` | test → ESP32 | answers `COL||c` |
+
+Changes in the pie: Receive `COL` channel → ProtoPie Connect/Studio; Tap on "Button · Flip" (inside its ready = 1, postflip = 0 condition) → add Send `FLIP` value 1 on the Connect channel. Optional: Receive `READY`, Receive `FLIP_DONE`.
+
+## Message protocol, referee mode (ESP32 ↔ ProtoPie, `APP_RUNS_THE_GAME = false`)
 
 ProtoPie Connect reads and writes **one line per message** in the form `MESSAGE||VALUE` (checked against ProtoPie's Arduino plugin docs, Dec 2026). If you add or change a message, change this table, the firmware and the app together.
 

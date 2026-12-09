@@ -18,7 +18,7 @@ You are helping a 3-person university team build **Connect Four Flip**: a physic
 ## Facts that must stay consistent
 
 - Board 7 columns × 6 rows; row 0 = bottom, column 0 = left; red = P1, yellow = P2. Two players only: single player vs the computer was removed at the 28 Oct 2026 class review.
-- Arduino owns the game state, rules, pattern check and score; ProtoPie only displays and sends choices.
+- Two firmware modes (`config.h` `APP_RUNS_THE_GAME`): **prototype mode (default since 2026-12-09, Danny)**: Danny's ProtoPie app runs the rules and score, the ESP32 only sends `COL||c` and turns the board on `FLIP||1`; **referee mode**: the ESP32 owns state, rules, pattern check and score, ProtoPie only displays and sends choices.
 - Messages are `MESSAGE||VALUE` lines; the full table is in `docs/04-software.md`. If you add or change one, update that table and both sides.
 - The flip reverses each column's coin order; columns don't swap. Winner after a flip: only one player has a line of 4+ → they win; both → the player who did NOT flip wins; none → keep playing, no more flips. The pattern is picked at random by the system at game start. When it's made, the player chooses Flip or Skip on the app.
 

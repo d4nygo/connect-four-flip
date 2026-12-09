@@ -4,6 +4,12 @@ Newest at the top. Each entry: date, decision, why, who. Marked **(default)** = 
 
 ---
 
+### 2026-12-09 · The ProtoPie prototype runs the rules; the ESP32 reports coins and turns the board (Danny)
+
+- **Danny asked to fit the code to the ProtoPie prototype he already built**, which computes the board, turns, pattern, flip result and score itself. So for the prototype the **app is the referee** and the ESP32 is its hands: `COL||c` for each coin, `FLIP||1` → servo turn → `FLIP_DONE||1`. This reverses "Arduino owns the game state" (7 Oct) for the prototype.
+- **(default) Kept the ESP32 referee code** behind `APP_RUNS_THE_GAME` in `config.h` (true = prototype mode), so nothing is lost and either can be used.
+- Risk to know: a coin the sensors miss or double-count makes the app's board differ from the real one; the app can't check. Test with sensor_test first (M1).
+
 ### 2026-12-09 · App prototype played on the laptop (Danny)
 
 - **The ProtoPie prototype runs on the laptop itself**, in a browser window opened from ProtoPie Connect (Web Browser button), next to the board. Replaces the 27 Oct prototype setup "phone + ProtoPie Player over Wi-Fi". Why (Danny): the team wants it to play on the laptop. Effect: no phone pairing, no network needed; the laptop must not sleep. Code and messages unchanged; the phone stays possible later.

@@ -16,6 +16,12 @@
 //  Messages are text lines like  TURN||2  (name || value).
 //  The full list is in docs/04-software.md and in the walkthrough page.
 //
+//  Two ways to run (config.h, APP_RUNS_THE_GAME):
+//   true  -> "prototype mode" for Danny's ProtoPie app, which has the
+//            rules built in: a coin sends COL||c (column 0-6), FLIP||1
+//            turns the board and answers FLIP_DONE||1. Nothing else.
+//   false -> "referee mode": the ESP32 runs the rules (rest of this file).
+//
 //  You can play the whole game WITHOUT sensors: open the Serial Monitor
 //  (9600 baud, "Newline") and type for example  NEWGAME||1  then
 //  SIMDROP||3  to pretend a coin went into column 3.
@@ -48,6 +54,8 @@ bool flipUsed = false;        // one flip per game
 int flipper = 0;              // who made the pattern (and maybe flips)
 int score[3] = {0, 0, 0};     // score[1] = red, score[2] = yellow
 
+bool appRunsTheGame = APP_RUNS_THE_GAME;   // see config.h
+
 Servo flipServo;
 Preferences memory;
 int boardSide = 0;            // 0 = board at SIDE_A_ANGLE, 1 = at SIDE_B_ANGLE
@@ -73,6 +81,8 @@ void readMessages();
 void finishMessage();
 void startNewGame();
 void doFlip();
+void doFlipMotion();
+void handleMessagePrototypeMode(const char* name, int value);
 void moveServoSlowly(int fromAngle, int toAngle);
 int angleForSide(int side);
 
@@ -109,7 +119,7 @@ void setup() {
 
   clearBoard(board);
   send("READY", 1);
-  sendEverything();
+  if (!appRunsTheGame) sendEverything();
 }
 
 // ---------------------------------------------------------------------
@@ -137,6 +147,12 @@ void loop() {
 //  Order of checks from docs/02-game-rules.md: win, draw, pattern, next.
 // ---------------------------------------------------------------------
 void handleCoin(int col) {
+  if (appRunsTheGame) {
+    // Prototype mode: just tell the app which column got a coin.
+    // The app's own rules decide the row, the turn, wins and the pattern.
+    send("COL", col);
+    return;
+  }
   if (phase == WAITING_FOR_START || phase == GAME_OVER) {
     send("ERROR", "press_start");      // no game running
     return;
@@ -194,21 +210,7 @@ void doFlip() {
   phase = FLIPPING;
   flipUsed = true;
   send("FLIP_START", flipper);         // app: "hands off" + animation
-
-  delay(FLIP_WARNING_MS);              // time to take hands away
-
-  int newSide = 1 - boardSide;
-  moveServoSlowly(angleForSide(boardSide), angleForSide(newSide));
-  boardSide = newSide;
-  memory.putInt("side", boardSide);    // survives a restart
-
-  delay(SETTLE_MS);                    // coins slide to the new bottom
-
-  // Magnets moving past the sensors during the turn are not new coins.
-  for (int c = 0; c < COLS; c++) {
-    coinSeen[c] = false;
-    lastCoinTime[c] = millis();
-  }
+  doFlipMotion();
 
   // The real coins have reversed in every column: do the same in memory.
   flipBoard(board);
@@ -237,6 +239,43 @@ void doFlip() {
     phase = PLAYING;
     send("TURN", turn);
   }
+}
+
+// The physical part of a flip, used by both modes: warn, turn, settle.
+void doFlipMotion() {
+  delay(FLIP_WARNING_MS);              // time to take hands away
+
+  int newSide = 1 - boardSide;
+  moveServoSlowly(angleForSide(boardSide), angleForSide(newSide));
+  boardSide = newSide;
+  memory.putInt("side", boardSide);    // survives a restart
+
+  delay(SETTLE_MS);                    // coins slide to the new bottom
+
+  // Magnets moving past the sensors during the turn are not new coins.
+  for (int c = 0; c < COLS; c++) {
+    coinSeen[c] = false;
+    lastCoinTime[c] = millis();
+  }
+}
+
+// Prototype mode: the app runs the game, the ESP32 is its hands.
+void handleMessagePrototypeMode(const char* name, int value) {
+  if (strcmp(name, "FLIP") == 0) {
+    if (value == 1) {                  // FLIP||0 (skip) needs nothing
+      send("FLIP_START", 1);
+      doFlipMotion();
+      send("FLIP_DONE", 1);            // board has turned, coins settled
+    }
+  }
+  else if (strcmp(name, "SIMDROP") == 0) {     // testing without sensors
+    if (value < 0 || value >= COLS) { send("ERROR", "bad_column"); return; }
+    handleCoin(value);
+  }
+  else if (strcmp(name, "SYNC") == 0) {
+    send("READY", 1);
+  }
+  // Anything else (COL sent by the app itself, NEWGAME, ...) is ignored.
 }
 
 // Turn the servo one degree at a time so the board moves gently.
@@ -276,6 +315,11 @@ void startNewGame() {
 // ---------------------------------------------------------------------
 void handleMessage(const char* name, const char* valueText) {
   int value = atoi(valueText);         // "3" -> 3 (no value -> 0)
+
+  if (appRunsTheGame) {
+    handleMessagePrototypeMode(name, value);
+    return;
+  }
 
   if (strcmp(name, "PATTERN") == 0) {          // players chose a pattern
     if (value < 0 || value >= PATTERN_COUNT) { send("ERROR", "bad_pattern"); return; }

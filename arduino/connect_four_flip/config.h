@@ -6,6 +6,14 @@
 // =====================================================================
 #pragma once
 
+// ---- Who runs the game? ----------------------------------------------
+// true  = Danny's ProtoPie prototype runs the rules, the score and the
+//         flip result itself. The ESP32 only reports coins (COL||c) and
+//         turns the board when the app sends FLIP||1 (then FLIP_DONE||1).
+// false = the ESP32 is the referee and sends the full message list
+//         (STATE, TURN, FLIP_READY, WIN, ...), see docs/04-software.md.
+const bool APP_RUNS_THE_GAME = true;
+
 // ---- Coin sensors: one wire per column (front + back sensor joined) --
 //      Column:              0   1   2   3   4   5   6   (0 = left)
 //      Breadboard label:  D23 D22 D21 D19 D18  D5 D15

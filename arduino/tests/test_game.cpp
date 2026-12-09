@@ -25,6 +25,34 @@ static void setPicture(const char* rows[6]) {
 }
 
 int main() {
+  // ---- PROTOTYPE MODE (Danny's ProtoPie app runs the rules)
+  appRunsTheGame = true;
+  setup();
+  { auto p = Serial.out;
+    CHECK(p.size() == 1 && p[0] == "READY||1"); }
+  { auto p = app("SIMDROP||3\n"); CHECK(p.size() == 1 && p[0] == "COL||3"); }
+  fakeNow += 1000; Serial.out.clear();
+  fakeMagnetPasses(15); loop();                        // D15 = column 6
+  CHECK(Serial.out.size() == 1 && Serial.out[0] == "COL||6");
+  { auto p = app("COL||2\n"); CHECK(p.empty()); }      // app's own message: ignored
+  { auto p = app("NEWGAME||1\n"); CHECK(p.empty()); }
+  { auto p = app("FLIP||0\n"); CHECK(p.empty()); }     // skip: nothing moves
+  { int sideBefore = fakeFlash.count("side") ? fakeFlash["side"] : 0;
+    unsigned long t0 = fakeNow;
+    auto p = app("FLIP||1\n");
+    CHECK(p.size() == 2 && p[0] == "FLIP_START||1" && p[1] == "FLIP_DONE||1");
+    CHECK(fakeFlash["side"] == 1 - sideBefore);
+    CHECK(fakeNow - t0 >= FLIP_WARNING_MS + 180 * SERVO_STEP_MS + SETTLE_MS);
+    p = app("FLIP||1\n");                               // and back again
+    CHECK(fakeFlash["side"] == sideBefore); }
+  { auto p = app("SIMDROP||9\n"); CHECK(p.size() == 1 && p[0] == "ERROR||bad_column"); }
+  { auto p = app("SYNC||1\n"); CHECK(p.size() == 1 && p[0] == "READY||1"); }
+
+  // ---- REFEREE MODE (the ESP32 runs the rules): everything below
+  appRunsTheGame = false;
+  fakeFlash.clear();
+  flipServo.angles.clear();
+  clearBoard(board); phase = WAITING_FOR_START; pattern = 0; score[1] = score[2] = 0;
   // ---- switch on
   setup();
   auto o = Serial.out;
