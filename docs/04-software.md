@@ -2,7 +2,7 @@
 
 ## Who does what
 
-The players use a **phone app** (made in ProtoPie), not a laptop (team decision, 2026-10-27).
+**Prototype (Danny, 2026-12-09): the app (made in ProtoPie) is played in a browser window on the same laptop that runs ProtoPie Connect**, opened with the pie's Web Browser button in Connect. No phone, no Wi-Fi. The 27 Oct phone setup below stays the option for later; the messages are identical.
 
 ```
 Prototype (what we build for the course):
@@ -36,7 +36,7 @@ Firmware for the ESP32 DevKit V1 in `arduino/` (Arduino IDE, board "ESP32 Dev Mo
 
 How it works:
 
-- **Link:** USB cable → ProtoPie Connect's **Arduino plugin** (port of the ESP32, **9600 baud**) → phone. Chosen over Wi-Fi on the ESP32: no network setup, same cable that powers the ESP32, testable with the Serial Monitor, and ProtoPie's docs say the plugin works with any serial board including the ESP32. Incoming messages end at `\n`, `\r`, `\0` (Connect 1.9+) or a 50 ms pause.
+- **Link:** USB cable → ProtoPie Connect's **Arduino plugin** (port of the ESP32, **9600 baud**) → the app in a browser window on the same laptop. Chosen over Wi-Fi on the ESP32: no network setup, same cable that powers the ESP32, testable with the Serial Monitor, and ProtoPie's docs say the plugin works with any serial board including the ESP32. Incoming messages end at `\n`, `\r`, `\0` (Connect 1.9+) or a 50 ms pause.
 - **Phases:** waiting for start → playing → choosing Flip/Skip → flipping → game over. Coins outside "playing" give `ERROR`.
 - **Sensors:** each column pin has an interrupt on the falling edge (a magnet passed); a column is ignored for 400 ms after a coin (two sensors per column, wobble).
 - **Order after a coin:** `DROP`, `STATE`, then win (+3) → draw (+1 each) → pattern (only if the flip is unused) → next turn. Same order as docs/02-game-rules.md.

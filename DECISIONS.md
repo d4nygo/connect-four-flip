@@ -4,10 +4,14 @@ Newest at the top. Each entry: date, decision, why, who. Marked **(default)** = 
 
 ---
 
+### 2026-12-09 · App prototype played on the laptop (Danny)
+
+- **The ProtoPie prototype runs on the laptop itself**, in a browser window opened from ProtoPie Connect (Web Browser button), next to the board. Replaces the 27 Oct prototype setup "phone + ProtoPie Player over Wi-Fi". Why (Danny): the team wants it to play on the laptop. Effect: no phone pairing, no network needed; the laptop must not sleep. Code and messages unchanged; the phone stays possible later.
+
 ### 2026-12-09 · Code written: ESP32 firmware + ProtoPie link (Danny asked for the full code)
 
 - **Danny lifted the "no code yet" rule** (7 Oct) and asked for the code for the whole project, connected to ProtoPie through the ESP32. Firmware in `arduino/`, tested on a computer only (110 checks), untested on hardware.
-- **(default) ESP32 ↔ ProtoPie Connect by USB cable with Connect's Arduino plugin, 9600 baud**, not Wi-Fi from the ESP32. Why: no network setup (university Wi-Fi usually blocks device-to-device), same cable that powers the ESP32, testable with the Serial Monitor. Wi-Fi can replace it later with the same messages. The phone still reaches the laptop over Wi-Fi (use a phone hotspot for the demo).
+- **(default) ESP32 ↔ ProtoPie Connect by USB cable with Connect's Arduino plugin, 9600 baud**, not Wi-Fi from the ESP32. Why: no network setup (university Wi-Fi usually blocks device-to-device), same cable that powers the ESP32, testable with the Serial Monitor. Wi-Fi can replace it later with the same messages.
 - **(default) Gates by hand:** the firmware never moves a gate; pressing FLIP on the app means "top gate closed". 2 s warning on the phone (no LEDs/buzzer).
 - **(default) Board side saved in the ESP32's flash**, so a restart never swings the board.
 - **Messages added/changed:** `PATTERN_OK`, `FLIP_RESULT` (0 nobody / 1 only flipper / 2 only other / 3 both), `SYNC`, `PHASE`; `SCORE` split into `SCORE1`/`SCORE2`; `DROP` value is now one hole number 0–41. Why: ProtoPie formulas can't easily split "a,b", and the app needs to know which flip outcome screen to show. Table in `docs/04-software.md`.

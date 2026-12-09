@@ -70,7 +70,8 @@ Add each new review or discussion as a new section at the bottom. When an open q
 ## 9 Dec 2026 · Code for the whole project
 
 - **Danny asked for the full code**, connected to ProtoPie through the ESP32 (lifts the 7 Oct "no code yet").
-- **Decided (proposal):** ESP32 → USB cable → ProtoPie Connect (Arduino plugin) → phone over Wi-Fi. Gates by hand; pressing Flip on the app means the top gate is closed. Messages extended with `PATTERN_OK`, `FLIP_RESULT`, `SYNC`, `PHASE`, `SCORE1`/`SCORE2`.
+- **Decided (proposal):** ESP32 → USB cable → ProtoPie Connect (Arduino plugin) → the app. Gates by hand; pressing Flip on the app means the top gate is closed. Messages extended with `PATTERN_OK`, `FLIP_RESULT`, `SYNC`, `PHASE`, `SCORE1`/`SCORE2`.
+- **Decided (Danny):** the app prototype is played on the laptop itself, in a browser window opened from ProtoPie Connect, not on a phone.
 - **Next:** install the tools, play the game from the Serial Monitor, then the sensor and servo tests, then the ProtoPie app. Untested on hardware.
 
 ## All open questions in one place
