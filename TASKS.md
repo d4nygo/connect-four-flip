@@ -61,7 +61,7 @@ Everyone owns `docs/02-game-rules.md` together: rule changes are agreed by all t
 - [x] done (Danny, 2026-12-09: CP2102 driver needed; game runs on the real ESP32 via Serial Monitor) · Step 1–2: Arduino IDE + ESP32 package + ESP32Servo; upload the game and play it in the Serial Monitor
 - [ ] todo · Step 3: sensor_test, 50 drops per column (M1)
 - [ ] todo · Step 4: servo_test, find SIDE_A / SIDE_B angles, put them in `config.h`
-- [ ] todo · Step 6: ProtoPie Connect Arduino plugin sees `READY`
+- [x] done (Danny, 2026-12-09) · Step 6: ProtoPie Connect Arduino plugin sees `READY`
 - [ ] todo · Step 7: ProtoPie app wired to the messages (Airika); grid from `board`
 - [ ] todo · Step 8–9: phone over hotspot, full rehearsal
 
