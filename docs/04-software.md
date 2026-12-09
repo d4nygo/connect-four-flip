@@ -23,7 +23,7 @@ Why a PC is still in the prototype: as far as we know, a ProtoPie prototype can'
 
 ## The code (written 9 Dec 2026)
 
-Firmware for the ESP32 DevKit V1 in `arduino/` (Arduino IDE, board "ESP32 Dev Module", library ESP32Servo). **Tested on a computer only (110 checks); untested on hardware.** Readable step-by-step walkthrough with a message simulator: "Connect Four Flip: code walkthrough" (https://claude.ai/artifact/745LirqfEUAaehR2e2o7L1).
+Firmware for the ESP32 DevKit V1 in `arduino/` (Arduino IDE, board "ESP32 Dev Module", library ESP32Servo). **Tested on a computer (110 checks); compiles and plays on our real ESP32 via the Serial Monitor (Danny, 9 Dec, step 2). Sensors, servo and ProtoPie link not tested yet.** Readable step-by-step walkthrough with a message simulator: "Connect Four Flip: code walkthrough" (https://claude.ai/artifact/745LirqfEUAaehR2e2o7L1).
 
 | File | What it is |
 |---|---|

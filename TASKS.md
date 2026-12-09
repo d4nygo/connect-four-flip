@@ -58,7 +58,7 @@ Everyone owns `docs/02-game-rules.md` together: rule changes are agreed by all t
 ## Code (9 Dec 2026)
 
 - [x] done (Claude for Danny, 2026-12-09) · ESP32 firmware, sensor and servo test sketches, computer tests (`arduino/`), walkthrough page
-- [ ] doing (Danny, 2026-12-09: IDE, ESP32 package and ESP32Servo installed) · Step 1–2: Arduino IDE + ESP32 package + ESP32Servo; upload the game and play it in the Serial Monitor
+- [x] done (Danny, 2026-12-09: CP2102 driver needed; game runs on the real ESP32 via Serial Monitor) · Step 1–2: Arduino IDE + ESP32 package + ESP32Servo; upload the game and play it in the Serial Monitor
 - [ ] todo · Step 3: sensor_test, 50 drops per column (M1)
 - [ ] todo · Step 4: servo_test, find SIDE_A / SIDE_B angles, put them in `config.h`
 - [ ] todo · Step 6: ProtoPie Connect Arduino plugin sees `READY`
@@ -81,3 +81,5 @@ Everyone owns `docs/02-game-rules.md` together: rule changes are agreed by all t
 ## Lessons learned
 
 _Add things that cost you time, so nobody repeats them._
+
+- 2026-12-09 (Danny): no ESP32 port in the IDE until the Silicon Labs **CP210x** driver was installed (COM3/COM4 were other devices). Online "ESP32 Blink" examples with `#include <analogWrite.h>` don't compile on the current ESP32 package: use plain `digitalWrite` on pin 2.
