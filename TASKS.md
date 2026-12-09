@@ -58,8 +58,8 @@ Everyone owns `docs/02-game-rules.md` together: rule changes are agreed by all t
 ## Code (9 Dec 2026)
 
 - [x] done (Claude for Danny, 2026-12-09) · ESP32 firmware, sensor and servo test sketches, computer tests (`arduino/`), walkthrough page
-- [ ] todo · Step 1–2: Arduino IDE + ESP32 package + ESP32Servo; upload the game and play it in the Serial Monitor
-- [ ] todo · Step 3: sensor_test, 50 drops per column (M1)
+- [x] done (Danny, 2026-12-09) · Step 1–2: Arduino IDE + ESP32 package + ESP32Servo; upload the game and play it in the Serial Monitor
+- [ ] doing (Danny) · Step 3: sensor_test, 50 drops per column (M1)
 - [ ] todo · Step 4: servo_test, find SIDE_A / SIDE_B angles, put them in `config.h`
 - [ ] todo · Step 6: ProtoPie Connect Arduino plugin sees `READY`
 - [ ] todo · Step 7: ProtoPie app wired to the messages (Airika); grid from `board`
