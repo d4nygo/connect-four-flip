@@ -80,10 +80,11 @@ ProtoPie Connect reads and writes **one line per message** in the form `MESSAGE|
 
 `SIMDROP` lets the GUI person build and test the entire game from the Arduino Serial Monitor or ProtoPie before the hardware exists.
 
-## GUI in ProtoPie (summary; full version on the walkthrough page)
+## GUI in ProtoPie (summary; full screen-by-screen guide: https://claude.ai/artifact/QiBDv6HRvSRfDg1CVRqKBB)
 
 - One scene, one container per screen (start, choose pattern, game, flip, result), shown and hidden. Receive triggers only listen in their own scene.
 - Receive trigger: channel **ProtoPie Connect/Studio**, message name exactly as above, "Assign to variable". Send response: same channel, name, value.
-- Variables: `board` (Text), `turn`, `pattern`, `flipper`, `flipResult`, `winner`, `score1`, `score2` (Number), `error` (Text).
+- Variables: `screen`, `mode` (Text: which screen / which part of the game screen), `board` (Text), `turn`, `pattern`, `flipper`, `flipResult`, `flipUsed`, `winner`, `score1`, `score2` (Number), `error` (Text).
+- Screen switching: Assign `screen`; one Detect trigger on `screen` moves each container to x 0 or x 400 (off-screen layers can't catch taps). On/off without "if": opacity formulas like `(2 - turn) * 100`, `max(0, 1 - abs(pattern - K)) * 100`.
 - Grid: two coin layers per hole, red `rK` under yellow `yK` (K = 0…41 from the top-left). Detect trigger on `board` → Opacity responses: red `min(number(right(left(board, K+1), 1)), 1) * 100`, yellow `max(number(right(left(board, K+1), 1)) - 1, 0) * 100`.
 - Screens follow Danny's prototype (`Play_FLIP.html`): Start sends `SYNC`; Start game sends `PATTERN` then `NEWGAME`; `FLIP_READY` shows Flip/Skip with "close the top gate, then press FLIP"; `FLIP_RESULT` 3 → "both made four" screen.
