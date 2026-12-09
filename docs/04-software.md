@@ -5,7 +5,7 @@
 **Prototype (Danny, 2026-12-09): the app (made in ProtoPie) is played in a browser window on the same laptop that runs ProtoPie Connect**, opened with the pie's Web Browser button in Connect. No phone, no Wi-Fi. The 27 Oct phone setup below stays the option for later; the messages are identical.
 
 ```
-Prototype (what we build for the course):
+Phone option (27 Oct plan, kept for later; the prototype now runs the app on the laptop):
  ┌──────────────┐   USB cable    ┌──────────────────┐   same Wi-Fi     ┌──────────────────┐
  │   Arduino    │ ─────────────► │ ProtoPie Connect │ ───────────────► │ ProtoPie Player  │
  │ (the brain)  │ ◄───────────── │ (on a PC, hidden │ ◄─────────────── │ on the phone     │
