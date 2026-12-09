@@ -67,6 +67,12 @@ Add each new review or discussion as a new section at the bottom. When an open q
 
 - **Professor's feedback:** do **not** buy an Arduino Mega; use an **ESP32-based board** instead, so it can read up to 8 analog values (needed for 7 analog Hall sensors). See [03-hardware.md](03-hardware.md) → "Professor's feedback (4 and 18 Nov)" for what that changes (3.3 V, pin plan, ESP32-S3 suggestion).
 
+## 9 Dec 2026 · Code for the whole project
+
+- **Danny asked for the full code**, connected to ProtoPie through the ESP32 (lifts the 7 Oct "no code yet").
+- **Decided (proposal):** ESP32 → USB cable → ProtoPie Connect (Arduino plugin) → phone over Wi-Fi. Gates by hand; pressing Flip on the app means the top gate is closed. Messages extended with `PATTERN_OK`, `FLIP_RESULT`, `SYNC`, `PHASE`, `SCORE1`/`SCORE2`.
+- **Next:** install the tools, play the game from the Serial Monitor, then the sensor and servo tests, then the ProtoPie app. Untested on hardware.
+
 ## All open questions in one place
 
 | Question | Raised | Status |

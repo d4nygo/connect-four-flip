@@ -40,5 +40,5 @@ You are helping a 3-person university team build **Connect Four Flip**: a physic
 
 - Don't power servos from the Arduino 5 V pin; always an external supply with common ground.
 - Don't put big binary files (videos, CAD exports) in git; link them from the docs instead.
-- No code has been written yet (team decision, 2026-10-07). When code is added, put Arduino code in `arduino/` and ProtoPie files in `gui/`, and update `docs/04-software.md`.
+- Code exists since 2026-12-09 (Danny lifted the "no code" rule): ESP32 firmware in `arduino/` (run `arduino/tests` after any change), ProtoPie files in `gui/`. Keep `docs/04-software.md` in step with the code.
 - Don't claim hardware code works unless it was run on the real board; say "untested on hardware".

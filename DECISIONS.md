@@ -4,6 +4,15 @@ Newest at the top. Each entry: date, decision, why, who. Marked **(default)** = 
 
 ---
 
+### 2026-12-09 · Code written: ESP32 firmware + ProtoPie link (Danny asked for the full code)
+
+- **Danny lifted the "no code yet" rule** (7 Oct) and asked for the code for the whole project, connected to ProtoPie through the ESP32. Firmware in `arduino/`, tested on a computer only (110 checks), untested on hardware.
+- **(default) ESP32 ↔ ProtoPie Connect by USB cable with Connect's Arduino plugin, 9600 baud**, not Wi-Fi from the ESP32. Why: no network setup (university Wi-Fi usually blocks device-to-device), same cable that powers the ESP32, testable with the Serial Monitor. Wi-Fi can replace it later with the same messages. The phone still reaches the laptop over Wi-Fi (use a phone hotspot for the demo).
+- **(default) Gates by hand:** the firmware never moves a gate; pressing FLIP on the app means "top gate closed". 2 s warning on the phone (no LEDs/buzzer).
+- **(default) Board side saved in the ESP32's flash**, so a restart never swings the board.
+- **Messages added/changed:** `PATTERN_OK`, `FLIP_RESULT` (0 nobody / 1 only flipper / 2 only other / 3 both), `SYNC`, `PHASE`; `SCORE` split into `SCORE1`/`SCORE2`; `DROP` value is now one hole number 0–41. Why: ProtoPie formulas can't easily split "a,b", and the app needs to know which flip outcome screen to show. Table in `docs/04-software.md`.
+- Walkthrough page: https://claude.ai/artifact/745LirqfEUAaehR2e2o7L1
+
 ### 2026-11-18 · Review: ESP32 instead of Arduino (professor)
 
 - **Use an ESP32-based board, not an Arduino Mega**, so it can read up to 8 analog values (7 analog Hall sensors). Replaces the Arduino Uno default. Suggested board: ESP32-S3 DevKit (10 analog pins on its first converter). It runs on 3.3 V; see `docs/03-hardware.md` → "Professor's feedback (4 and 18 Nov)" for the pin plan. Untested on hardware.

@@ -29,9 +29,9 @@ docs/                   brief, rules, hardware, software, learning path, collabo
   archive/              earlier research (game comparison)
   assets/               assignment screenshots, photos, diagrams
 gui/                    ProtoPie files (add yours here)
-arduino/                Arduino code (to be added later)
+arduino/                ESP32 firmware, hardware test sketches, computer tests
 ```
 
 ## Status
 
-Context and design done. No code or hardware built yet. See [TASKS.md](TASKS.md).
+Context and design done. ESP32 firmware written 9 Dec 2026 (tested on a computer, untested on hardware); hardware being built. See [TASKS.md](TASKS.md).
