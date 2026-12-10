@@ -4,6 +4,10 @@ Newest at the top. Each entry: date, decision, why, who. Marked **(default)** = 
 
 ---
 
+### 2026-12-10 · Hall sensors on two perfboard strips (Danny)
+
+- **The 14 Hall sensors are soldered on two perfboard strips** (72 × 6 holes, one per face of the entry bar) instead of loose wires in the bar's trench. Sensors still sit in the printed pockets, so the bar is not reprinted; wiring after the bar and the firmware are unchanged. Layout and steps: `docs/wiring/sensor-strips.md`. Untested on hardware.
+
 ### 2026-11-18 · Review: ESP32 instead of Arduino (professor)
 
 - **Use an ESP32-based board, not an Arduino Mega**, so it can read up to 8 analog values (7 analog Hall sensors). Replaces the Arduino Uno default. Suggested board: ESP32-S3 DevKit (10 analog pins on its first converter). It runs on 3.3 V; see `docs/03-hardware.md` → "Professor's feedback (4 and 18 Nov)" for the pin plan. Untested on hardware.
