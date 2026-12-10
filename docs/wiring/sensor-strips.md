@@ -20,3 +20,10 @@ Replaces the "rows soldered as loose strips in the bar's wire trench" part of th
 - Sensors go into the pockets first (printed face against the 0.8 mm wall), legs pre-bent 90° outwards 1 mm from the body; strip is threaded over the legs, tack-soldered on the bar, then lifted off with the sensors and finished on the bench (protects the PLA).
 - No resistors on the strip. Pull-ups are the ESP32's internal ones to 3.3 V; any external pull-up goes from column pin to **3V3** at the breadboard, never to the 5–6 V battery bus.
 - Magnets: coins have a 4 × 2 mm pocket, so re-buy 4 × 2 mm (the first order never arrived). 6 × 3 mm only with reprinted coins.
+
+## Wire cut list (measured on model v2.1, ~3 cm spare each)
+
+One continuous wire per sensor, pad → splice bay (front / back strip, back is longer via the cross hole):
+column 0 25/27 cm · 1 23/25 · 2 20/22 · 3 17/19 · 4 14/16 · 5 12/14 · 6 9/11 cm. Power leads per strip: 8 cm (front), 9 cm (back), red + black.
+Bus wires: 4 × 19 cm bare. Links: leg offcuts. Bundle splice bay → breadboard: 9 × 65 cm (channel ≈20 cm + base ≈31 cm). Servo: own cable (~25 cm route; add a 15–20 cm extension if the cable is under 28 cm).
+Totals: ≈2.9 m on the bar + 5.9 m bundle = ≈8.7 m insulated (2 m of 10-wire 28 AWG ribbon covers it), 0.8 m bare. 26–30 AWG on the bar, 24–28 AWG bundle; 14 sensors ≈60 mA total.
