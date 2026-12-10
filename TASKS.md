@@ -26,6 +26,8 @@ Everyone owns `docs/02-game-rules.md` together: rule changes are agreed by all t
 - [ ] Gates by hand or by servo?
 - [ ] After a Skip, is the one flip used up? (default: no, raised 4 Nov)
 - [ ] todo · Book the 3D-printer safety course (OpenLab) or contact the TED Laboratory (Bovisa)
+- [ ] todo · Build the two sensor strips on perfboard and run the beep + magnet tests (docs/wiring/sensor-strips.md)
+- [ ] todo · Re-buy 4 × 2 mm magnets (first order never arrived)
 - [ ] todo · Breadboard test: one Hall sensor (SS49E) on the ESP32 with a magnet in a coin, 50 drops
 - [x] Pattern made → board LEDs flash, app shows Flip or Skip; pattern picked at random by the system (Danny, 2026-11-04)
 - [x] Single player removed; two players + flip only (professor, class review 2026-10-28)
