@@ -28,6 +28,11 @@ const int SERVO_STEP_MS = 20;      // 20 ms per degree = 3.6 s per flip
 
 // ---- Timing ----------------------------------------------------------
 const unsigned long COIN_LOCKOUT_MS = 400;  // one coin = one message
+const unsigned long BURST_WINDOW_MS = 150;  // wait this long after a coin
+                                            // to see if other columns fire
+const int BURST_COLUMNS = 3;                // 3+ columns at once = noise
+                                            // (power dip, bump), not coins
+const unsigned long COIN_GAP_MS = 800;      // min time between two coins
 const unsigned long FLIP_WARNING_MS = 2000; // hands off before turning
 const unsigned long SETTLE_MS       = 1500; // coins slide down after turn
 const long BAUD_RATE = 9600;
@@ -38,6 +43,10 @@ int boardSide = 0;                         // 0 = side A up, 1 = side B up
 
 volatile bool coinSeen[7] = {false};       // set by the sensor interrupt
 unsigned long lastCoinTime[7] = {0};
+bool hitInWindow[7] = {false};             // columns that fired in window
+int firstColumn = -1;                      // first column of the window
+unsigned long windowStart = 0;
+unsigned long lastSentTime = 0;
 
 char incoming[40];                         // message being received
 int incomingLength = 0;
@@ -77,8 +86,10 @@ void flipBoard() {
   delay(SETTLE_MS);
   for (int c = 0; c < 7; c++) {            // magnets passing during the
     coinSeen[c] = false;                   // turn are not new coins
+    hitInWindow[c] = false;
     lastCoinTime[c] = millis();
   }
+  firstColumn = -1;
   send("FLIP_DONE", 1);
 }
 
@@ -146,13 +157,29 @@ void setup() {
 void loop() {
   readMessages();
 
+  // 1. Note every column that fired (ignoring repeats from one coin).
   for (int c = 0; c < 7; c++) {
     if (coinSeen[c]) {
       coinSeen[c] = false;
       if (millis() - lastCoinTime[c] > COIN_LOCKOUT_MS) {
-        lastCoinTime[c] = millis();
-        send("COL", c);
+        hitInWindow[c] = true;
+        if (firstColumn < 0) { firstColumn = c; windowStart = millis(); }
       }
     }
+  }
+
+  // 2. 150 ms after the first one, decide: real coin or noise?
+  if (firstColumn >= 0 && millis() - windowStart >= BURST_WINDOW_MS) {
+    int count = 0;
+    for (int c = 0; c < 7; c++) {
+      if (hitInWindow[c]) { count++; lastCoinTime[c] = millis(); }
+      hitInWindow[c] = false;
+    }
+    // A coin is in ONE column. Many at once = electrical glitch: ignore.
+    if (count < BURST_COLUMNS && millis() - lastSentTime > COIN_GAP_MS) {
+      send("COL", firstColumn);
+      lastSentTime = millis();
+    }
+    firstColumn = -1;
   }
 }
